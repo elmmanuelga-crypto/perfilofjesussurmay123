@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Estilizado - HTML + CSS</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { 
+            background-color: #030303; color: #e0e0e0; min-height: 100vh; 
+            display: flex; justify-content: center; align-items: center; 
+            background-image: url('https://via.placeholder.com/1920x1080/0a0a0a/333333?text=Fondo+Paisaje+Oscuro'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .overlay-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 0; }
+
+        .main-container { display: flex; gap: 20px; width: 90%; max-width: 1100px; height: 80vh; z-index: 1; position: relative; }
+
+        .card { 
+            background: rgba(15, 15, 18, 0.6); backdrop-filter: blur(12px); 
+            border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow: hidden; 
+        }
+
+        /* Columna Izquierda */
+        .left-col { flex: 1; display: flex; flex-direction: column; position: relative; min-width: 300px; max-width: 350px; }
+        .banner { height: 160px; background-image: url('https://via.placeholder.com/400x160/1a1a1a/555555?text=Banner+Oscuro'); background-size: cover; background-position: center; }
+        .profile-pic-container { position: absolute; top: 100px; left: 25px; }
+        .profile-pic { width: 110px; height: 110px; border-radius: 50%; border: 4px solid #0f0f12; object-fit: cover; }
+        .left-content { padding: 65px 25px 25px 25px; flex-grow: 1; }
+        .left-content h2 { font-size: 1.6rem; color: #fff; margin-bottom: 2px; }
+        .username { color: #888; font-size: 0.9rem; margin-bottom: 15px; }
+        .quote { font-weight: 500; font-size: 0.95rem; margin-bottom: 30px; color: #ccc; }
+        .social-section h3 { font-size: 0.9rem; margin-bottom: 15px; color: #fff; }
+        .social-list { list-style: none; }
+        .social-list li { margin-bottom: 12px; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; color: #aaa; }
+
+        /* Columna Derecha */
+        .right-col { flex: 2; display: flex; flex-direction: column; padding: 40px; position: relative; }
+        .top-right-link { position: absolute; top: 25px; right: 40px; color: #888; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .top-right-link:hover { color: #fff; }
+        .header-status { color: #888; font-size: 0.9rem; margin-bottom: 5px; }
+        .right-col h1 { font-size: 2.2rem; color: #fff; margin-bottom: 25px; }
+        .section-label { font-size: 0.85rem; color: #888; margin-bottom: 15px; }
+
+        .nav-menu { display: flex; gap: 30px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; margin-bottom: 25px; font-size: 0.9rem; }
+        .nav-menu span { color: #888; cursor: pointer; transition: color 0.3s; padding-bottom: 10px; }
+        .nav-menu span.active { color: #fff; font-weight: bold; border-bottom: 2px solid #fff; }
+        .nav-menu span:hover { color: #ccc; }
+
+        .scroll-content { flex-grow: 1; overflow-y: auto; padding-right: 15px; }
+        .scroll-content::-webkit-scrollbar { width: 6px; }
+        .scroll-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
+        .scroll-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        .scroll-content::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+
+        .info-item { margin-bottom: 25px; }
+        .info-item h3 { font-size: 1.1rem; margin-bottom: 5px; color: #fff; }
+        .info-item p { color: #aaa; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="overlay-bg"></div>
+
+    <div class="main-container">
+        <div class="card left-col">
+            <div class="banner"></div>
+            <div class="profile-pic-container">
+                <img src="https://via.placeholder.com/150/111111/ffffff?text=Foto" alt="Jesus" class="profile-pic">
+            </div>
+
+            <div class="left-content">
+                <h2>Jesus</h2>
+                <p class="username">@Jesus.com</p>
+
+                <div class="social-section">
+                    <h3>Redes</h3>
+                    <ul class="social-list">
+                        <li>📸 @Jesus.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card right-col">
+            <a href="index.html" class="top-right-link">Inicio</a>
+            <p class="header-status">Estado</p>
+            <h1>Bienvenidos a mi perfil</h1>
+
+            <p class="section-label">Sobre mi</p>
+            <div class="nav-menu">
+                <span class="active">Información</span>
+                <span>Curiosidades</span>
+                <span>Me gusta</span>
+                <span>Rep</span>
+            </div>
+
+            <div class="scroll-content">
+                <div class="info-item">
+                    <h3>Nombre</h3>
+                    <p>Jesus</p>
+                </div>
+                <div class="info-item">
+                    <h3>País</h3>
+                    <p>Colombia</p>
+                </div>
+                <div class="info-item">
+                    <h3>Ciudad</h3>
+                    <p>Barrancabermeja, Santander</p>
+                </div>
+                <div class="info-item">
+                    <h3>Nació en</h3>
+                    <p>Barrancabermeja, Santander, Colombia</p>
+                </div>
+                <div class="info-item">
+                    <h3>Fecha de nacimiento</h3>
+                    <p>25 de febrero de 2006</p>
+                </div>
+                <div class="info-item">
+                    <h3>Edad</h3>
+                    <p>20</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
